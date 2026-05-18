@@ -10,6 +10,7 @@ class patients(models.Model):
     address = models.TextField()
     disease = models.CharField(max_length=200)
     created_at = models.DateTimeField(auto_now_add=True)
+    uploaded_file = models.FileField(upload_to='documents/%Y/%m/%d/')
 
     def __str__(self):
         return self.name
