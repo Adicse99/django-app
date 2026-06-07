@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>
+
+Patients
+
+</h3>
+
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>
+                Application No
+            </th>
+
+            <th>
+                Name
+            </th>
+
+            <th>
+                DOA
+            </th>
+
+            <th>
+                Category
+            </th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for patient in patientss %}
+
+        <tr>
+
+            <td>
+
+                {{ patient.application_no }}
+
+            </td>
+
+            <td>
+
+                {{ patient.name }}
+
+            </td>
+
+            <td>
+
+                {{ patient.doa }}
+
+            </td>
+
+            <td>
+
+                {{ patient.residential_category }}
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

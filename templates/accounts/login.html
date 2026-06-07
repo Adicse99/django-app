@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block guest_content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-4">
+
+        <div class="card mt-5">
+
+            <div class="card-header">
+
+                <h3>
+                    Login
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button class="btn btn-primary w-100">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <a href="{% url 'signup' %}">
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Medicines</h3>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for medicine in medicines %}
+
+        <tr>
+            <td>{{ medicine.name }}</td>
+            <td>{{ medicine.unit_price }}</td>
+            <td>{{ medicine.stock }}</td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

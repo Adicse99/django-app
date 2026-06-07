@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>
+    Dashboard
+</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card bg-primary text-white">
+
+            <div class="card-body">
+
+                <h3>
+
+                    {{ patients_count }}
+
+                </h3>
+
+                Patients
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+
+                <h3>
+
+                    {{ medicines_count }}
+
+                </h3>
+
+                Medicines
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-warning">
+
+            <div class="card-body">
+
+                <h3>
+
+                    {{ invoice_count }}
+
+                </h3>
+
+                Invoices
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<h4>
+
+    Recent Invoices
+
+</h4>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>
+                Invoice No
+            </th>
+
+            <th>
+                Patient
+            </th>
+
+            <th>
+                Amount
+            </th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for invoice in recent_invoices %}
+
+        <tr>
+
+            <td>
+
+                {{ invoice.invoice_no }}
+
+            </td>
+
+            <td>
+
+                {{ invoice.patient.name }}
+
+            </td>
+
+            <td>
+
+                {{ invoice.total_amount }}
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
