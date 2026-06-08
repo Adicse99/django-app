@@ -1,6 +1,8 @@
 from django.db import models
 
 from patients.models import patients
+from medicine.models import Medicine
+from services.models import Service
 # Create your models here.
 class Invoice(models.Model):
 
@@ -65,25 +67,71 @@ class Invoice(models.Model):
     
 class InvoiceParticular(models.Model):
 
+    PARTICULAR_TYPE_CHOICES = (
+        ('MEDICINE', 'Medicine'),
+        ('SERVICE', 'Service'),
+    )
+
     invoice = models.ForeignKey(
-        Invoice,
+        'Invoice',
         on_delete=models.CASCADE,
         related_name='particulars'
     )
 
-    title = models.CharField(
-        max_length=255
+    particular_type = models.CharField(
+        max_length=20,
+        choices=PARTICULAR_TYPE_CHOICES
+    )
+
+    medicine = models.ForeignKey(
+        Medicine,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    service = models.ForeignKey(
+        Service,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    qty = models.PositiveIntegerField(default=1)
+
+    rate = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
     )
 
     amount = models.DecimalField(
         max_digits=10,
-        decimal_places=2
+        decimal_places=2,
+        default=0
     )
 
-    def __str__(self):
+    def save(self, *args, **kwargs):
 
-        return self.title
-    
+        if self.particular_type == 'MEDICINE' and self.medicine:
+            self.rate = self.medicine.price
+
+        elif self.particular_type == 'SERVICE' and self.service:
+            self.rate = self.service.price
+
+        self.amount = self.qty * self.rate
+
+        super().save(*args, **kwargs)
+
+    def get_particular_name(self):
+
+        if self.particular_type == 'MEDICINE':
+            return self.medicine.name
+
+        if self.particular_type == 'SERVICE':
+            return self.service.name
+
+        return "" 
 from django.db.models.signals import (
     post_save,
     post_delete

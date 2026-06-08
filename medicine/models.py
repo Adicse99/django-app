@@ -11,7 +11,7 @@ class Medicine(models.Model):
         blank=True
     )
 
-    unit_price = models.DecimalField(
+    price = models.DecimalField(
         max_digits=10,
         decimal_places=2
     )

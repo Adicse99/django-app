@@ -2,7 +2,8 @@ from django.urls import path
 
 from .views import (
     invoice_list,
-    invoice_pdf
+    invoice_pdf,
+    get_rate
 )
 
 urlpatterns = [
@@ -16,6 +17,11 @@ urlpatterns = [
         '<int:pk>/pdf/',
         invoice_pdf,
         name='invoice_pdf'
-    )
+    ),
+    path(
+        'ajax/get-rate/',
+        get_rate,
+        name='get_rate'
+    ),
 
 ]
