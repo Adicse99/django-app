@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ patient.patient_name }}</h2>
+
+<div class="accordion" id="patientAccordion">
+
+    <!-- Basic Information -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#basicInfo">
+
+                Basic Information
+
+            </button>
+
+        </h2>
+
+        <div
+            id="basicInfo"
+            class="accordion-collapse collapse show">
+
+            <div class="accordion-body">
+
+                <p>
+                    <strong>Patient ID:</strong>
+                    {{ patient.patient_id }}
+                </p>
+
+                <p>
+                    <strong>Patient Name:</strong>
+                    {{ patient.patient_name }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Admission Form -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#admissionForm">
+
+                Admission Form
+
+            </button>
+
+        </h2>
+
+        <div
+            id="admissionForm"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                {% if patient.admission_form %}
+                    <a href="{{ patient.admission_form.url }}"
+                       target="_blank"
+                       class="btn btn-success">
+                        View Admission Form
+                    </a>
+                {% else %}
+                    No file uploaded.
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ID Documents -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#documents">
+
+                Patient Documents
+
+            </button>
+
+        </h2>
+
+        <div
+            id="documents"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                <h5>Patient ID Card</h5>
+
+                {% if patient.patient_id_card %}
+                    <a href="{{ patient.patient_id_card.url }}"
+                       target="_blank">
+                       View Patient ID Card
+                    </a>
+                {% endif %}
+
+                <hr>
+
+                <h5>Guardian ID Card</h5>
+
+                {% if patient.guardian_id_card %}
+                    <a href="{{ patient.guardian_id_card.url }}"
+                       target="_blank">
+                       View Guardian ID Card
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Medical History -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#history">
+
+                Previous Medical History
+
+            </button>
+
+        </h2>
+
+        <div
+            id="history"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                {{ patient.previous_medical_history|linebreaks }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Prescription -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#prescription">
+
+                Current Prescription
+
+            </button>
+
+        </h2>
+
+        <div
+            id="prescription"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                {% if patient.current_medical_prescription %}
+                    <a href="{{ patient.current_medical_prescription.url }}"
+                       target="_blank"
+                       class="btn btn-primary">
+
+                       Download Prescription
+
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Counseling -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#counseling">
+
+                Counseling Details
+
+            </button>
+
+        </h2>
+
+        <div
+            id="counseling"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                {{ patient.current_counseling_details|linebreaks }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Discharge Certificate -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#discharge">
+
+                Discharge Certificate
+
+            </button>
+
+        </h2>
+
+        <div
+            id="discharge"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                {% if patient.discharge_certificate %}
+                    <a href="{{ patient.discharge_certificate.url }}"
+                       target="_blank"
+                       class="btn btn-danger">
+
+                        View Certificate
+
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
