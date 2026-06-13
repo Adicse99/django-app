@@ -42,31 +42,32 @@ def invoice_list(request):
         }
     )
 
-def invoice_pdf(
-        request,
-        pk):
+def invoice_pdf(request, pk):
+    try:
+        invoice = Invoice.objects.get(pk=pk)
 
-    invoice = Invoice.objects.get(
-        id=pk
-    )
+        pdf = generate_invoice_pdf(invoice)
 
-    response = HttpResponse(
-        content_type='application/pdf'
-    )
+        print(type(pdf))
+        print(len(pdf))
 
-    response[
-        'Content-Disposition'
-    ] = (
+        response = HttpResponse(
+            pdf,
+            content_type="application/pdf"
+        )
 
-        f'attachment; '
+        response["Content-Disposition"] = (
+            f'inline; filename="{invoice.invoice_no}.pdf"'
+        )
 
-        f'filename="{invoice.invoice_no}.pdf"'
+        return response
 
-    )
+    except Exception as e:
+        import traceback
 
-    generate_invoice_pdf(
-        response,
-        invoice
-    )
+        traceback.print_exc()
 
-    return response
+        return HttpResponse(
+            f"PDF ERROR: {str(e)}",
+            status=500
+        )

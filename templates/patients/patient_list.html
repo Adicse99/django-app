@@ -20,7 +20,7 @@
 
         <tr>
             <td>{{ patient.patient_id }}</td>
-            <td>{{ patient.patient_name }}</td>
+            <td>{{ patient.full_name }}</td>
 
             <td>
                 <a href="{% url 'patient_detail' patient.id %}"

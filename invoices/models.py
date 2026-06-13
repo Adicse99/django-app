@@ -61,6 +61,23 @@ class Invoice(models.Model):
         auto_now_add=True
     )
 
+    def save(self, *args, **kwargs):
+
+        if not self.invoice_no:
+
+            last = Invoice.objects.order_by(
+                "-id"
+            ).first()
+
+            if last:
+                number = last.id + 1
+            else:
+                number = 1
+
+            self.invoice_no = f"INV{number:05d}"
+
+        super().save(*args, **kwargs)
+
     def __str__(self):
 
         return self.invoice_no
@@ -77,25 +94,28 @@ class InvoiceParticular(models.Model):
         on_delete=models.CASCADE,
         related_name='particulars'
     )
-
-    particular_type = models.CharField(
-        max_length=20,
-        choices=PARTICULAR_TYPE_CHOICES
+    description = models.CharField(
+        max_length=100
     )
 
-    medicine = models.ForeignKey(
-        Medicine,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True
-    )
+    # particular_type = models.CharField(
+    #     max_length=20,
+    #     choices=PARTICULAR_TYPE_CHOICES
+    # )
 
-    service = models.ForeignKey(
-        Service,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True
-    )
+    # medicine = models.ForeignKey(
+    #     Medicine,
+    #     on_delete=models.SET_NULL,
+    #     null=True,
+    #     blank=True
+    # )
+
+    # service = models.ForeignKey(
+    #     Service,
+    #     on_delete=models.SET_NULL,
+    #     null=True,
+    #     blank=True
+    # )
 
     qty = models.PositiveIntegerField(default=1)
 
@@ -113,25 +133,25 @@ class InvoiceParticular(models.Model):
 
     def save(self, *args, **kwargs):
 
-        if self.particular_type == 'MEDICINE' and self.medicine:
-            self.rate = self.medicine.price
+        # if self.particular_type == 'MEDICINE' and self.medicine:
+        #     self.rate = self.medicine.price
 
-        elif self.particular_type == 'SERVICE' and self.service:
-            self.rate = self.service.price
+        # elif self.particular_type == 'SERVICE' and self.service:
+        #     self.rate = self.service.price
 
         self.amount = self.qty * self.rate
 
         super().save(*args, **kwargs)
 
-    def get_particular_name(self):
+    # def get_particular_name(self):
 
-        if self.particular_type == 'MEDICINE':
-            return self.medicine.name
+    #     if self.particular_type == 'MEDICINE':
+    #         return self.medicine.name
 
-        if self.particular_type == 'SERVICE':
-            return self.service.name
+    #     if self.particular_type == 'SERVICE':
+    #         return self.service.name
 
-        return "" 
+    #     return "" 
 from django.db.models.signals import (
     post_save,
     post_delete

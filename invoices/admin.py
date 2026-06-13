@@ -13,3 +13,7 @@ class InvoiceAdmin(admin.ModelAdmin):
     inlines = [
         InvoiceParticularInline
     ]
+
+    readonly_fields = (
+        "invoice_no",
+    )
