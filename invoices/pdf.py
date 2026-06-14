@@ -403,7 +403,7 @@ def generate_invoice_pdf(invoice):
     )
 
     p.drawCentredString(
-        500,
+        380,
         475,
         "QTY"
     )
@@ -483,9 +483,9 @@ def generate_invoice_pdf(invoice):
         )
 
         p.drawString(
-            350,
+            380,
             row_y,
-            item.qty
+            str(item.qty)
         )
 
         p.drawRightString(
@@ -549,9 +549,9 @@ def generate_invoice_pdf(invoice):
         )
 
         p.drawString(
-            350,
+            380,
             row_y,
-            medicine.quantity
+            str(medicine.quantity)
         )
 
         p.drawRightString(
