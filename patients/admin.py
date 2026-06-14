@@ -32,6 +32,7 @@ class PatientAdmin(admin.ModelAdmin):
                 "fields": (
                     "patient_id",
                     "date_of_admission",
+                    "admission_no",
                 )
             },
         ),

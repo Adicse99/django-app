@@ -69,11 +69,11 @@ class patients(models.Model):
     #     blank=True
     # )
 
-    # admission_no = models.CharField(
-    #     max_length=50,
-    #     unique=True,
-    #     blank=True
-    # )
+    admission_no = models.CharField(
+        max_length=50,
+        unique=True,
+        blank=True
+    )
 
     # =====================================================
     # ADMISSION DETAILS
