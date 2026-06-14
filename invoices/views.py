@@ -57,7 +57,7 @@ def invoice_pdf(request, pk):
         )
 
         response["Content-Disposition"] = (
-            f'inline; filename="{invoice.invoice_no}.pdf"'
+            f'inline; filename="{invoice.patient}_{invoice.patient.full_name}_{invoice.invoice_no}.pdf"'
         )
 
         return response
