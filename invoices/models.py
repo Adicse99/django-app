@@ -221,8 +221,25 @@ class Invoice(models.Model):
 class InvoiceParticular(models.Model):
 
     PARTICULAR_TYPE_CHOICES = (
-        ('MEDICINE', 'Medicine'),
-        ('SERVICE', 'Service'),
+        ('Rescue Charge', 'Rescue Charge'),
+        ('Admission Fees', 'Admission Fees'),
+        ('Diagnostic & Pathology', 'Diagnostic & Pathology'),
+        ('Residential (Month)', 'Residential (Month)'),
+        ('Bed Charges', 'Bed Charges'),
+        ('General Physician Consultation', 'General Physician Consultation'),
+        ('Psychiatrist Doctor Consultation', 'Psychiatrist Doctor Consultation'),
+        ('Psychologist Consultation', 'Psychologist Consultation'),
+        ('Peer SUD Counselor Consultation', 'Peer SUD Counselor Consultation'),
+        ('Detoxification Medication', 'Detoxification Medication'),
+        ('General Medicine', 'General Medicine'),
+        ('Psychiatric Medication', 'Psychiatric Medication'),
+        ('Psychometric Test', 'Psychometric Test'),
+        ('Therapist', 'Therapist'),
+        ('Attendant (24 x 7)', 'Attendant (24 x 7)'),
+        ('Toiletries', 'Toiletries'),
+        ('Personal Expense', 'Personal Expense'),
+        ('Miscellaneous', 'Miscellaneous'),
+
     )
 
     invoice = models.ForeignKey(
@@ -231,7 +248,8 @@ class InvoiceParticular(models.Model):
         related_name='particulars'
     )
     description = models.CharField(
-        max_length=100
+        max_length=100,
+        choices=PARTICULAR_TYPE_CHOICES
     )
 
     # particular_type = models.CharField(

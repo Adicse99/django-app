@@ -1,0 +1,14 @@
+db.sqlite3
+*.sqlite3
+
+media/
+
+__pycache__/
+*.pyc
+
+staticfiles/
+
+.env
+
+venv/
+nenv/
