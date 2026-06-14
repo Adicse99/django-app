@@ -23,9 +23,9 @@ class Invoice(models.Model):
         max_length=100
     )
 
-    admission_no = models.CharField(
-        max_length=100
-    )
+    # admission_no = models.CharField(
+    #     max_length=100
+    # )
 
     invoice_date = models.DateField()
 

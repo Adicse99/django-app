@@ -26,10 +26,7 @@ class InvoiceAdmin(admin.ModelAdmin):
 
     readonly_fields = (
         "invoice_no",
-        "invoice_no",
-
         "monthly_donation",
-
         "previous_due_amount",
         "previous_amount_paid",
         "previous_payment_date",
