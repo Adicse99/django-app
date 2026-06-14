@@ -1,5 +1,5 @@
 from django.db import models
-
+from datetime import date
 
 class patients(models.Model):
 
@@ -27,8 +27,14 @@ class patients(models.Model):
     ]
 
     ACCOMMODATION_CHOICES = [
-        ("Shared Accommodation", "Shared Accommodation"),
-        ("Single Accommodation", "Single Accommodation"),
+        ("Dormatry Accomodation", "Dormatry Accomodation"),
+        ("AC accomodation", "AC accomodation"),
+        ("3/5 ssharing accomodation", "3/5 ssharing accomodation")
+    ]
+
+    PATIENT_STATUS = [
+        ("Active", "Active"),
+        ("Discharge", "Discharge")
     ]
 
     REASON_CHOICES = [
@@ -48,20 +54,26 @@ class patients(models.Model):
     patient_id = models.CharField(
         max_length=20,
         unique=True,
-        blank=True
+        blank=True,
+        editable=False
     )
 
-    application_no = models.CharField(
-        max_length=50,
-        unique=True,
-        blank=True
+    status = models.CharField(
+        max_length=20,
+        choices=PATIENT_STATUS
     )
 
-    admission_no = models.CharField(
-        max_length=50,
-        unique=True,
-        blank=True
-    )
+    # application_no = models.CharField(
+    #     max_length=50,
+    #     unique=True,
+    #     blank=True
+    # )
+
+    # admission_no = models.CharField(
+    #     max_length=50,
+    #     unique=True,
+    #     blank=True
+    # )
 
     # =====================================================
     # ADMISSION DETAILS
@@ -86,6 +98,19 @@ class patients(models.Model):
         null=True,
         blank=True
     )
+
+    def calculate_age(self):
+        today = date.today()
+
+        return (
+            today.year
+            - self.date_of_birth.year
+            - (
+                (today.month, today.day)
+                <
+                (self.date_of_birth.month, self.date_of_birth.day)
+            )
+        )
 
     gender = models.CharField(
         max_length=20,
@@ -195,6 +220,12 @@ class patients(models.Model):
         blank=True
     )
 
+    monthly_donation = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
     # =====================================================
     # MEDICAL HISTORY
     # =====================================================
@@ -291,9 +322,12 @@ class patients(models.Model):
 
             self.patient_id = f"PAT{next_id:05d}"
 
-            self.application_no = f"APP{next_id:05d}"
+            # self.application_no = f"APP{next_id:05d}"
 
-            self.admission_no = f"ADM{next_id:05d}"
+            # self.admission_no = f"ADM{next_id:05d}"
+
+            if self.date_of_birth:
+                self.age = self.calculate_age()
 
         super().save(*args, **kwargs)
 

@@ -35,15 +35,34 @@ def generate_invoice_pdf(invoice):
     # LOGO
     # ==================================================
 
-    logo_path = "static/images/smaparka-Logo.png"
-
+    logo_path = "static/images/logo.png"
+    stamp_path = "static/images/stamp.png"
+    signature_path = "static/images/signature.png"
     try:
         p.drawImage(
             logo_path,
             455,
-            680,
-            width=90,
-            height=90
+            660,
+            width=100,
+            height=100
+        )
+        p.drawImage(
+            stamp_path,
+            250,      # X Position
+            60,       # Y Position
+            width=100,
+            height=100,
+            preserveAspectRatio=True,
+            mask='auto'
+        )
+        p.drawImage(
+            signature_path,
+            430,
+            30,
+            width=120,
+            height=50,
+            preserveAspectRatio=True,
+            mask='auto'
         )
     except:
         pass
@@ -155,11 +174,11 @@ def generate_invoice_pdf(invoice):
         11
     )
 
-    # p.drawString(
-    #     140,
-    #     632,
-    #     str(invoice.application_no)
-    # )
+    p.drawString(
+        140,
+        632,
+        str(invoice.patient.patient_id)
+    )
 
     p.drawString(
         450,
@@ -379,14 +398,53 @@ def generate_invoice_pdf(invoice):
     # ==================================================
     # PARTICULARS
     # ==================================================
-
     row_y = 445
 
     total_amount = 0
 
-    particulars = invoice.particulars.all()
+    sl = 1
 
-    for index, item in enumerate(particulars, start=1):
+    # ==========================================
+    # MONTHLY DONATION
+    # ==========================================
+
+    p.setFont(
+        "Helvetica",
+        10
+    )
+
+    p.drawString(
+        30,
+        row_y,
+        str(sl)
+    )
+
+    p.drawString(
+        65,
+        row_y,
+        "Monthly Donation"
+    )
+
+    p.drawRightString(
+        535,
+        row_y,
+        f"{invoice.patient.monthly_donation:.2f}"
+    )
+
+    total_amount += invoice.patient.monthly_donation
+
+    row_y -= 20
+    sl += 1
+
+
+    # ==========================================
+    # NORMAL PARTICULARS
+    # ==========================================
+
+    for item in invoice.particulars.all():
+
+        if row_y < 220:
+            break
 
         p.setFont(
             "Helvetica",
@@ -396,7 +454,7 @@ def generate_invoice_pdf(invoice):
         p.drawString(
             30,
             row_y,
-            str(index)
+            str(sl)
         )
 
         p.drawString(
@@ -414,6 +472,67 @@ def generate_invoice_pdf(invoice):
         total_amount += item.amount
 
         row_y -= 20
+        sl += 1
+
+
+    # ==========================================
+    # MEDICINE PARTICULAR HEADER
+    # ==========================================
+
+    if invoice.medicine_particulars.exists():
+
+        if row_y > 230:
+
+            p.setFont(
+                "Helvetica-Bold",
+                10
+            )
+
+            p.drawString(
+                65,
+                row_y,
+                "Medicine Particulars"
+            )
+
+            row_y -= 20
+
+
+    # ==========================================
+    # MEDICINE PARTICULARS
+    # ==========================================
+
+    for medicine in invoice.medicine_particulars.all():
+
+        if row_y < 220:
+            break
+
+        p.setFont(
+            "Helvetica",
+            10
+        )
+
+        p.drawString(
+            30,
+            row_y,
+            str(sl)
+        )
+
+        p.drawString(
+            65,
+            row_y,
+            medicine.medicine.name
+        )
+
+        p.drawRightString(
+            535,
+            row_y,
+            f"{medicine.amount:.2f}"
+        )
+
+        total_amount += medicine.amount
+
+        row_y -= 20
+        sl += 1
 
     # ==================================================
     # PREVIOUS PAYMENT DETAILS
@@ -423,6 +542,13 @@ def generate_invoice_pdf(invoice):
         "Helvetica",
         10
     )
+
+    prev_date = ""
+
+    if invoice.previous_payment_date:
+        prev_date = invoice.previous_payment_date.strftime(
+            "%d-%m-%Y"
+        )
 
     p.drawString(
         40,
@@ -506,7 +632,7 @@ def generate_invoice_pdf(invoice):
     try:
 
         amount_words = num2words(
-            int(total_amount),
+            round(float(total_amount)),
             lang="en_IN"
         ).title()
 

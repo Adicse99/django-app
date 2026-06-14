@@ -7,8 +7,9 @@ class PatientAdmin(admin.ModelAdmin):
 
     readonly_fields = (
         "patient_id",
-        "application_no",
-        "admission_no",
+        "age",
+        "created_at",
+        "updated_at",
     )
 
     list_display = (
@@ -30,8 +31,6 @@ class PatientAdmin(admin.ModelAdmin):
             {
                 "fields": (
                     "patient_id",
-                    "application_no",
-                    "admission_no",
                     "date_of_admission",
                 )
             },
