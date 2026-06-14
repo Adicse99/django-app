@@ -361,6 +361,13 @@ def generate_invoice_pdf(invoice):
     )
 
     p.line(
+        350,
+        table_bottom,
+        350,
+        table_top
+    )
+
+    p.line(
         430,
         table_bottom,
         430,
@@ -393,6 +400,12 @@ def generate_invoice_pdf(invoice):
         240,
         475,
         "PARTICULARS"
+    )
+
+    p.drawCentredString(
+        500,
+        475,
+        "QTY"
     )
 
     p.drawCentredString(
@@ -469,6 +482,12 @@ def generate_invoice_pdf(invoice):
             item.description
         )
 
+        p.drawString(
+            350,
+            row_y,
+            item.qty
+        )
+
         p.drawRightString(
             535,
             row_y,
@@ -527,6 +546,12 @@ def generate_invoice_pdf(invoice):
             65,
             row_y,
             medicine.medicine.name
+        )
+
+        p.drawString(
+            350,
+            row_y,
+            medicine.quantity
         )
 
         p.drawRightString(

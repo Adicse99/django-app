@@ -276,6 +276,12 @@ class InvoiceParticular(models.Model):
         default=0
     )
 
+    discount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
     amount = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -284,6 +290,8 @@ class InvoiceParticular(models.Model):
 
     def save(self, *args, **kwargs):
         self.amount = self.qty * self.rate
+        discount_price = (self.amount * self.discount) / 100
+        self.amount = self.amount - discount_price
 
         super().save(*args, **kwargs)
 
@@ -310,6 +318,12 @@ class MedicineParticular(models.Model):
         default=0
     )
 
+    discount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0
+    )
+
     amount = models.DecimalField(
         max_digits=12,
         decimal_places=2,
@@ -323,6 +337,9 @@ class MedicineParticular(models.Model):
         self.amount = (
             self.quantity * self.rate
         )
+
+        discount_price = (self.amount * self.discount) / 100
+        self.amount = self.amount - discount_price
 
         super().save(*args, **kwargs)
 
