@@ -228,7 +228,7 @@ class InvoiceParticular(models.Model):
         ('Rescue Charge', 'Rescue Charge'),
         ('Admission Fees', 'Admission Fees'),
         ('Diagnostic & Pathology', 'Diagnostic & Pathology'),
-        ('Residential (Month)', 'Residential (Month)'),
+        ('Previous Pending Due', 'Previous Pending Due'),
         ('Bed Charges', 'Bed Charges'),
         ('General Physician Consultation', 'General Physician Consultation'),
         ('Psychiatrist Doctor Consultation', 'Psychiatrist Doctor Consultation'),
