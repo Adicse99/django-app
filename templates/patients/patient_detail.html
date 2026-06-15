@@ -2,277 +2,474 @@
 
 {% block content %}
 
-<h2>{{ patient.full_name }}</h2>
+<div class="container mt-4">
 
-<div class="accordion" id="patientAccordion">
+    <div class="card shadow">
 
-    <!-- Basic Information -->
+        <div class="card-header bg-primary text-white">
+            <h3>
+                {{ patient.full_name }}
+            </h3>
 
-    <div class="accordion-item">
-
-        <h2 class="accordion-header">
-
-            <button
-                class="accordion-button"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#basicInfo">
-
-                Basic Information
-
-            </button>
-
-        </h2>
-
-        <div
-            id="basicInfo"
-            class="accordion-collapse collapse show">
-
-            <div class="accordion-body">
-
-                <p>
-                    <strong>Patient ID:</strong>
-                    {{ patient.patient_id }}
-                </p>
-
-                <p>
-                    <strong>Patient Name:</strong>
-                    {{ patient.full_name }}
-                </p>
-
-            </div>
-
+            <small>
+                Application No: {{ patient.application_no }}
+                |
+                Admission No: {{ patient.admission_no }}
+            </small>
         </div>
 
-    </div>
+        <div class="card-body">
 
-    <!-- Admission Form -->
+            <div class="accordion" id="patientAccordion">
 
-    <div class="accordion-item">
+                <!-- ====================================== -->
+                <!-- PATIENT INFORMATION -->
+                <!-- ====================================== -->
 
-        <h2 class="accordion-header">
+                <div class="accordion-item">
 
-            <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#admissionForm">
+                    <h2 class="accordion-header">
 
-                Admission Form
+                        <button
+                            class="accordion-button"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#patientInfo">
 
-            </button>
+                            Patient Information
 
-        </h2>
+                        </button>
 
-        <div
-            id="admissionForm"
-            class="accordion-collapse collapse">
+                    </h2>
 
-            <div class="accordion-body">
+                    <div
+                        id="patientInfo"
+                        class="accordion-collapse collapse show">
 
-                {% if patient.admission_form %}
-                    <a href="{{ patient.admission_form.url }}"
-                       target="_blank"
-                       class="btn btn-success">
-                        View Admission Form
-                    </a>
-                {% else %}
-                    No file uploaded.
-                {% endif %}
+                        <div class="accordion-body">
 
-            </div>
+                            <table class="table table-bordered">
 
-        </div>
+                                <tr>
+                                    <th>Application No</th>
+                                    <td>{{ patient.application_no }}</td>
+                                </tr>
 
-    </div>
+                                <tr>
+                                    <th>Admission No</th>
+                                    <td>{{ patient.admission_no }}</td>
+                                </tr>
 
-    <!-- ID Documents -->
+                                <tr>
+                                    <th>Date of Admission</th>
+                                    <td>{{ patient.date_of_admission }}</td>
+                                </tr>
 
-    <div class="accordion-item">
+                                <tr>
+                                    <th>Full Name</th>
+                                    <td>{{ patient.full_name }}</td>
+                                </tr>
 
-        <h2 class="accordion-header">
+                                <tr>
+                                    <th>Date of Birth</th>
+                                    <td>{{ patient.date_of_birth }}</td>
+                                </tr>
 
-            <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#documents">
+                                <tr>
+                                    <th>Age</th>
+                                    <td>{{ patient.age }}</td>
+                                </tr>
 
-                Patient Documents
+                                <tr>
+                                    <th>Gender</th>
+                                    <td>{{ patient.gender }}</td>
+                                </tr>
 
-            </button>
+                                <tr>
+                                    <th>Blood Group</th>
+                                    <td>{{ patient.blood_group }}</td>
+                                </tr>
 
-        </h2>
+                                <tr>
+                                    <th>Aadhaar No</th>
+                                    <td>{{ patient.aadhaar_no }}</td>
+                                </tr>
 
-        <div
-            id="documents"
-            class="accordion-collapse collapse">
+                                <tr>
+                                    <th>Contact Number</th>
+                                    <td>{{ patient.contact_no }}</td>
+                                </tr>
 
-            <div class="accordion-body">
+                            </table>
 
-                <h5>Patient ID Card</h5>
+                        </div>
 
-                {% if patient.patient_id_card %}
-                    <a href="{{ patient.patient_id_card.url }}"
-                       target="_blank">
-                       View Patient ID Card
-                    </a>
-                {% endif %}
+                    </div>
 
-                <hr>
+                </div>
 
-                <h5>Guardian ID Card</h5>
+                <!-- ====================================== -->
+                <!-- ADDRESS -->
+                <!-- ====================================== -->
 
-                {% if patient.guardian_id_card %}
-                    <a href="{{ patient.guardian_id_card.url }}"
-                       target="_blank">
-                       View Guardian ID Card
-                    </a>
-                {% endif %}
+                <div class="accordion-item">
 
-            </div>
+                    <h2 class="accordion-header">
 
-        </div>
+                        <button
+                            class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#addressSection">
 
-    </div>
+                            Residential Address
 
-    <!-- Medical History -->
+                        </button>
 
-    <div class="accordion-item">
+                    </h2>
 
-        <h2 class="accordion-header">
+                    <div
+                        id="addressSection"
+                        class="accordion-collapse collapse">
 
-            <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#history">
+                        <div class="accordion-body">
 
-                Previous Medical History
+                            <p>
+                                {{ patient.residential_address }}
+                            </p>
 
-            </button>
+                        </div>
 
-        </h2>
+                    </div>
 
-        <div
-            id="history"
-            class="accordion-collapse collapse">
+                </div>
 
-            <div class="accordion-body">
+                <!-- ====================================== -->
+                <!-- GUARDIAN -->
+                <!-- ====================================== -->
 
-                {{ patient.previous_medical_history|linebreaks }}
+                <div class="accordion-item">
 
-            </div>
+                    <h2 class="accordion-header">
 
-        </div>
+                        <button
+                            class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#guardianSection">
 
-    </div>
+                            Guardian Information
 
-    <!-- Prescription -->
+                        </button>
 
-    <div class="accordion-item">
+                    </h2>
 
-        <h2 class="accordion-header">
+                    <div
+                        id="guardianSection"
+                        class="accordion-collapse collapse">
 
-            <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#prescription">
+                        <div class="accordion-body">
 
-                Current Prescription
+                            <table class="table table-bordered">
 
-            </button>
+                                <tr>
+                                    <th>Guardian Name</th>
+                                    <td>{{ patient.guardian_name }}</td>
+                                </tr>
 
-        </h2>
+                                <tr>
+                                    <th>Relationship</th>
+                                    <td>{{ patient.guardian_relationship }}</td>
+                                </tr>
 
-        <div
-            id="prescription"
-            class="accordion-collapse collapse">
+                                <tr>
+                                    <th>Contact No</th>
+                                    <td>{{ patient.guardian_contact_no }}</td>
+                                </tr>
 
-            <div class="accordion-body">
+                                <tr>
+                                    <th>Aadhaar No</th>
+                                    <td>{{ patient.guardian_aadhaar_no }}</td>
+                                </tr>
 
-                {% if patient.current_medical_prescription %}
-                    <a href="{{ patient.current_medical_prescription.url }}"
-                       target="_blank"
-                       class="btn btn-primary">
+                                <tr>
+                                    <th>Address</th>
+                                    <td>{{ patient.guardian_address }}</td>
+                                </tr>
 
-                       Download Prescription
+                            </table>
 
-                    </a>
-                {% endif %}
+                        </div>
 
-            </div>
+                    </div>
 
-        </div>
+                </div>
 
-    </div>
+                <!-- ====================================== -->
+                <!-- RESCUE -->
+                <!-- ====================================== -->
 
-    <!-- Counseling -->
+                <div class="accordion-item">
 
-    <div class="accordion-item">
+                    <h2 class="accordion-header">
 
-        <h2 class="accordion-header">
+                        <button
+                            class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#rescueSection">
 
-            <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#counseling">
+                            Rescue Assistance
 
-                Counseling Details
+                        </button>
 
-            </button>
+                    </h2>
 
-        </h2>
+                    <div
+                        id="rescueSection"
+                        class="accordion-collapse collapse">
 
-        <div
-            id="counseling"
-            class="accordion-collapse collapse">
+                        <div class="accordion-body">
 
-            <div class="accordion-body">
+                            <table class="table table-bordered">
 
-                {{ patient.current_counseling_details|linebreaks }}
+                                <tr>
+                                    <th>Rescue Required</th>
+                                    <td>
+                                        {{ patient.rescue_assistance_required }}
+                                    </td>
+                                </tr>
 
-            </div>
+                                <tr>
+                                    <th>Current Location</th>
+                                    <td>
+                                        {{ patient.current_location }}
+                                    </td>
+                                </tr>
 
-        </div>
+                                <tr>
+                                    <th>Reason For Rescue</th>
+                                    <td>
+                                        {{ patient.reason_for_rescue }}
+                                    </td>
+                                </tr>
 
-    </div>
+                            </table>
 
-    <!-- Discharge Certificate -->
+                        </div>
 
-    <div class="accordion-item">
+                    </div>
 
-        <h2 class="accordion-header">
+                </div>
 
-            <button
-                class="accordion-button collapsed"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#discharge">
+                <!-- ====================================== -->
+                <!-- ADMISSION -->
+                <!-- ====================================== -->
 
-                Discharge Certificate
+                <div class="accordion-item">
 
-            </button>
+                    <h2 class="accordion-header">
 
-        </h2>
+                        <button
+                            class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#admissionSection">
 
-        <div
-            id="discharge"
-            class="accordion-collapse collapse">
+                            Admission Details
 
-            <div class="accordion-body">
+                        </button>
 
-                {% if patient.discharge_certificate %}
-                    <a href="{{ patient.discharge_certificate.url }}"
-                       target="_blank"
-                       class="btn btn-danger">
+                    </h2>
 
-                        View Certificate
+                    <div
+                        id="admissionSection"
+                        class="accordion-collapse collapse">
 
-                    </a>
-                {% endif %}
+                        <div class="accordion-body">
+
+                            <table class="table table-bordered">
+
+                                <tr>
+                                    <th>Admission Type</th>
+                                    <td>{{ patient.admission_type }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Program Type</th>
+                                    <td>{{ patient.program_type }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Accommodation</th>
+                                    <td>{{ patient.accommodation_type }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Reason For Admission</th>
+                                    <td>{{ patient.reason_for_admission }}</td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ====================================== -->
+                <!-- MEDICAL -->
+                <!-- ====================================== -->
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button
+                            class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#medicalSection">
+
+                            Medical & Psychological History
+
+                        </button>
+
+                    </h2>
+
+                    <div
+                        id="medicalSection"
+                        class="accordion-collapse collapse">
+
+                        <div class="accordion-body">
+
+                            <table class="table table-bordered">
+
+                                <tr>
+                                    <th>Medical History</th>
+                                    <td>
+                                        {{ patient.medical_history }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Current Medication</th>
+                                    <td>
+                                        {{ patient.current_medication }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Consultation Required</th>
+                                    <td>
+                                        {{ patient.consultation_required }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Previous Rehab History</th>
+                                    <td>
+                                        {{ patient.previous_rehab_history }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Allergies</th>
+                                    <td>
+                                        {{ patient.allergies }}
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ====================================== -->
+                <!-- DOCUMENTS -->
+                <!-- ====================================== -->
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button
+                            class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#documentsSection">
+
+                            Documents & Certificates
+
+                        </button>
+
+                    </h2>
+
+                    <div
+                        id="documentsSection"
+                        class="accordion-collapse collapse">
+
+                        <div class="accordion-body">
+
+                            <div class="row">
+
+                                {% if patient.admission_form %}
+                                <div class="col-md-3 mb-3">
+                                    <a
+                                        href="{{ patient.admission_form.url }}"
+                                        target="_blank"
+                                        class="btn btn-success w-100">
+
+                                        Admission Form
+
+                                    </a>
+                                </div>
+                                {% endif %}
+
+                                {% if patient.patient_document %}
+                                <div class="col-md-3 mb-3">
+                                    <a
+                                        href="{{ patient.patient_document.url }}"
+                                        target="_blank"
+                                        class="btn btn-primary w-100">
+
+                                        Patient ID
+
+                                    </a>
+                                </div>
+                                {% endif %}
+
+                                {% if patient.guardian_document %}
+                                <div class="col-md-3 mb-3">
+                                    <a
+                                        href="{{ patient.guardian_document.url }}"
+                                        target="_blank"
+                                        class="btn btn-info w-100">
+
+                                        Guardian ID
+
+                                    </a>
+                                </div>
+                                {% endif %}
+
+                                {% if patient.discharge_certificate %}
+                                <div class="col-md-3 mb-3">
+                                    <a
+                                        href="{{ patient.discharge_certificate.url }}"
+                                        target="_blank"
+                                        class="btn btn-danger w-100">
+
+                                        Discharge Certificate
+
+                                    </a>
+                                </div>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
