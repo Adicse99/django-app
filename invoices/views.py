@@ -31,14 +31,26 @@ def get_rate(request):
 def invoice_list(request):
 
     invoices = Invoice.objects.select_related(
-        'patient'
-    ).all()
+        "patient"
+    ).order_by("-invoice_date")
+
+    search = request.GET.get(
+        "search",
+        ""
+    )
+
+    if search:
+
+        invoices = invoices.filter(
+            patient__full_name__icontains=search
+        )
 
     return render(
         request,
-        'invoices/invoice_list.html',
+        "invoices/invoice_list.html",
         {
-            'invoices': invoices
+            "invoices": invoices,
+            "search": search,
         }
     )
 
