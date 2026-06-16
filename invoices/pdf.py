@@ -124,17 +124,17 @@ def generate_invoice_pdf(invoice):
         11
     )
 
-    p.drawString(
-        30,
-        725,
-        "CE Lisence No. : 33846533"
-    )
+    # p.drawString(
+    #     30,
+    #     725,
+    #     "CE Lisence No. : 33846533"
+    # )
 
-    p.drawString(
-        30,
-        705,
-        "Certificate No. : L/MHA-91/23 dtd."
-    )
+    # p.drawString(
+    #     30,
+    #     705,
+    #     "Certificate No. : L/MHA-91/23 dtd."
+    # )
 
     p.drawString(
         30,
