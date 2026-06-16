@@ -696,23 +696,23 @@ def generate_invoice_pdf(invoice):
         10
     )
     p.drawString(
-        90,
-        65,
+        120,
+        80,
         "Name - Samparka Welfare Trust"
     )
     p.drawString(
-        90,
-        50,
+        120,
+        65,
         "Bank Name - Axis Bank, Bhadrakali Branch"
     )
     p.drawString(
-        90,
-        35,
+        120,
+        50,
         "Account No - 925020033666572"
     )
     p.drawString(
         90,
-        20,
+        35,
         "IFSC - UTIB0004072"
     )
 
