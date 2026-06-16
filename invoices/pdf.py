@@ -109,6 +109,11 @@ def generate_invoice_pdf(invoice):
         735,
         "www.samparkawelfare.org"
     )
+    p.drawCentredString(
+        width / 2,
+        720,
+        "CLINICAL ESTABLISHMENT & MENTAL HEALTH CERTIFIED"
+    )
 
     # ==================================================
     # ORGANIZATION DETAILS
@@ -441,7 +446,7 @@ def generate_invoice_pdf(invoice):
     p.drawString(
         65,
         row_y,
-        "Monthly Donation"
+        "Residential (Monthly)"
     )
 
     p.drawRightString(
