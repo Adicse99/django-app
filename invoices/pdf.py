@@ -724,8 +724,8 @@ def generate_invoice_pdf(invoice):
     try:
         p.drawImage(
             QR_path,
-            40,
-            70,
+            30,
+            50,
             width=70,
             height=70
         )
