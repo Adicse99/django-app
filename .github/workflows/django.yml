@@ -23,4 +23,17 @@ jobs:
         username: ${{ secrets.VPS_USER }}
         key: ${{ secrets.SSH_PRIVATE_KEY }}
         script: |
-          bash deploy.sh
+          cd /home/samparka/app/invoice-management 
+
+          git fetch origin
+          git reset --hard origin/main
+
+          source nenv/bin/activate
+          pip install -r requirements.txt
+
+          python manage.py makemigrations
+          python manage.py migrate
+          python manage.py collectstatic --noinput
+
+          sudo systemctl restart gunicorn
+          sudo systemctl restart nginx
