@@ -697,35 +697,35 @@ def generate_invoice_pdf(invoice):
     )
     p.drawCentredString(
         width / 2,
-        105,
+        65,
         "Name - Samparka Welfare Trust"
     )
     p.drawCentredString(
         width / 3,
-        95,
+        55,
         "Bank Name - Axis Bank, Bhadrakali Branch"
     )
     p.drawCentredString(
         width / 3,
-        85,
+        45,
         "Account No - 925020033666572"
     )
     p.drawCentredString(
         width / 3,
-        75,
+        35,
         "IFSC - UTIB0004072"
     )
 
     # ==================================================
-    # LOGO
+    # QR Code
     # ==================================================
 
-    QR_path = "static/images/logo.png"
+    QR_path = "static/images/QR.jpeg"
     try:
         p.drawImage(
             QR_path,
-            width / 3,
-            100,
+            40,
+            70,
             width=70,
             height=70
         )
