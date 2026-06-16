@@ -32,20 +32,6 @@ jobs:
         ssh -p ${{ secrets.VPS_PORT }} \
         ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
 
-        cd /home/samparka/app/invoice-management
-
-        git pull origin main
-
-        source nenv/bin/activate
-
-        pip install -r requirements.txt
-
-        python manage.py migrate
-
-        python manage.py collectstatic --noinput
-
-        sudo systemctl restart gunicorn
-
-        sudo systemctl restart nginx
+        bash deploy.sh
 
         EOF
