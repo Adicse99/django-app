@@ -726,8 +726,8 @@ def generate_invoice_pdf(invoice):
             QR_path,
             width / 3,
             100,
-            width=80,
-            height=80
+            width=70,
+            height=70
         )
         
     except:
