@@ -696,7 +696,7 @@ def generate_invoice_pdf(invoice):
         10
     )
     p.drawCentredString(
-        width / 2,
+        width / 3,
         65,
         "Name - Samparka Welfare Trust"
     )
