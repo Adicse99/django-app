@@ -682,8 +682,8 @@ def generate_invoice_pdf(invoice):
     )
 
     p.drawString(
-        30,
-        95,
+        40,
+        120,
         amount_words + " Only"
     )
 
@@ -695,19 +695,44 @@ def generate_invoice_pdf(invoice):
         "Helvetica",
         10
     )
-
+    p.drawCentredString(
+        width / 2,
+        105,
+        "Name - Samparka Welfare Trust"
+    )
     p.drawCentredString(
         width / 3,
-        35,
-        "DONATIONS COVERED & EXEMPTED UNDER THE INCOME TAX ACT 1961"
+        95,
+        "Bank Name - Axis Bank, Bhadrakali Branch"
     )
-
     p.drawCentredString(
         width / 3,
-        22,
-        "PAN NO - ABDTS9582M"
+        85,
+        "Account No - 925020033666572"
+    )
+    p.drawCentredString(
+        width / 3,
+        75,
+        "IFSC - UTIB0004072"
     )
 
+    # ==================================================
+    # LOGO
+    # ==================================================
+
+    QR_path = "static/images/logo.png"
+    try:
+        p.drawImage(
+            QR_path,
+            width / 3,
+            100,
+            width=80,
+            height=80
+        )
+        
+    except:
+        pass
+    
     # ==================================================
     # SIGNATURE
     # ==================================================
