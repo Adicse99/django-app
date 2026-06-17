@@ -457,7 +457,7 @@ def generate_invoice_pdf(invoice):
 
     total_amount += invoice.patient.monthly_donation
 
-    row_y -= 20
+    row_y -= 12
     sl += 1
 
 
@@ -501,7 +501,7 @@ def generate_invoice_pdf(invoice):
 
         total_amount += item.amount
 
-        row_y -= 20
+        row_y -= 12
         sl += 1
 
 
@@ -524,7 +524,7 @@ def generate_invoice_pdf(invoice):
                 "Medicine Particulars"
             )
 
-            row_y -= 10
+            row_y -= 12
 
 
     # ==========================================
@@ -567,7 +567,7 @@ def generate_invoice_pdf(invoice):
 
         total_amount += medicine.amount
 
-        row_y -= 10
+        row_y -= 12
         sl += 1
 
     # ==================================================
