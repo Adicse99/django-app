@@ -16,7 +16,6 @@ class MedicineParticularInline(admin.TabularInline):
         "amount",
     )
 
-@admin.register(Invoice)
 class InvoiceAdmin(admin.ModelAdmin):
 
     inlines = [
@@ -40,3 +39,20 @@ class InvoiceAdmin(admin.ModelAdmin):
         "created_at",
 
     )
+
+    list_display = (
+        'invoice_no',
+        'patient',
+        'invoice_period',
+        'invoice_date',
+        'total_amount',
+        'amount_received',
+        'due_amount'
+    )
+
+    list_filter = (
+        'patient',
+        'invoice_period',
+        'invoice_date',
+    )
+admin.site.register(Invoice, InvoiceAdmin)
