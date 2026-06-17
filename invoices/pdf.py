@@ -259,11 +259,11 @@ def generate_invoice_pdf(invoice):
         11
     )
 
-    # p.drawString(
-    #     180,
-    #     582,
-    #     invoice.residential_category or ""
-    # )
+    p.drawString(
+        180,
+        582,
+        invoice.patient.accommodation_type or ""
+    )
 
     # ==================================================
     # FOOD PREFERENCE
@@ -595,7 +595,7 @@ def generate_invoice_pdf(invoice):
     p.drawString(
         40,
         135,
-        f"Previous Amount Paid : Rs. {invoice.previous_amount_paid}"
+        f"Previous Amount Paid : Rs. {round(float(invoice.previous_amount_paid))}"
     )
 
     # ==================================================
@@ -622,7 +622,7 @@ def generate_invoice_pdf(invoice):
     p.drawRightString(
         535,
         160,
-        f"{invoice.previous_due_amount}"
+        f"{round(float(invoice.previous_due_amount))}"
     )
 
     p.drawString(
@@ -634,7 +634,7 @@ def generate_invoice_pdf(invoice):
     p.drawRightString(
         535,
         140,
-        f"{total_amount:.2f}"
+        f"{round(float(total_amount)):.2f}"
     )
 
     p.drawString(
@@ -646,7 +646,7 @@ def generate_invoice_pdf(invoice):
     p.drawRightString(
         535,
         120,
-        f"{invoice.amount_received}"
+        f"{round(float(invoice.amount_received))}"
     )
 
     p.drawString(
@@ -658,7 +658,7 @@ def generate_invoice_pdf(invoice):
     p.drawRightString(
         535,
         100,
-        f"{due_amount:.2f}"
+        f"{round(float(due_amount)):.2f}"
     )
 
     # ==================================================

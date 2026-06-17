@@ -2,7 +2,7 @@ from django.contrib import admin
 from patients import models
 # Register your models here.
 
-admin.site.register(models.patients)
+
 class PatientAdmin(admin.ModelAdmin):
 
     readonly_fields = (
@@ -105,3 +105,4 @@ class PatientAdmin(admin.ModelAdmin):
             },
         ),
     )
+admin.site.register(PatientAdmin)
