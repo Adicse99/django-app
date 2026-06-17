@@ -105,4 +105,4 @@ class PatientAdmin(admin.ModelAdmin):
             },
         ),
     )
-admin.site.register(PatientAdmin)
+admin.site.register(models.patients, PatientAdmin)
