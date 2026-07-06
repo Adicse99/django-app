@@ -17,6 +17,7 @@ class PatientAdmin(admin.ModelAdmin):
         "full_name",
         "contact_no",
         "date_of_admission",
+        "monthly_donation"
     )
 
     search_fields = (
@@ -33,6 +34,7 @@ class PatientAdmin(admin.ModelAdmin):
                     "patient_id",
                     "date_of_admission",
                     "admission_no",
+                    "monthly_donation"
                 )
             },
         ),
