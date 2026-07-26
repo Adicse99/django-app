@@ -55,4 +55,8 @@ class InvoiceAdmin(admin.ModelAdmin):
         'invoice_period',
         'invoice_date',
     )
+    search_fields = (
+        "invoice_no",
+        "patient__full_name",
+    )
 admin.site.register(Invoice, InvoiceAdmin)

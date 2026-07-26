@@ -24,6 +24,8 @@ class PatientAdmin(admin.ModelAdmin):
         "patient_id",
         "full_name",
         "contact_no",
+        "application_no",
+        "admission_no",
     )
 
     fieldsets = (
@@ -34,7 +36,11 @@ class PatientAdmin(admin.ModelAdmin):
                     "patient_id",
                     "date_of_admission",
                     "admission_no",
-                    "monthly_donation"
+                    "monthly_donation",
+                    "admission_type",
+                    "accommodation_type",
+                    "status"
+
                 )
             },
         ),

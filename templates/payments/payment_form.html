@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Add Payment
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4 class="mb-0">
+
+                        <i class="fas fa-money-bill-wave"></i>
+
+                        Payment Entry
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <!-- Patient -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Patient
+
+                            </label>
+
+                            {{ form.patient }}
+
+                        </div>
+
+                        <!-- Invoice -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Invoice
+
+                            </label>
+
+                            {{ form.invoice }}
+
+                        </div>
+
+                        <hr>
+
+                        <div class="row">
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">
+
+                                    Invoice Date
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="invoice_date"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">
+
+                                    Invoice Total
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="invoice_total"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">
+
+                                    Amount Received
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="invoice_received"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">
+
+                                    Due Amount
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="invoice_due"
+                                    class="form-control text-danger fw-bold"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Payment Amount
+
+                            </label>
+
+                            {{ form.amount }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            {{ form.remarks }}
+
+                        </div>
+
+                        <div class="text-end">
+
+                            <a
+                                href="{% url 'payment_list' %}"
+                                class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                            <button
+                                class="btn btn-success">
+
+                                <i class="fas fa-save"></i>
+
+                                Save Payment
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+$(document).ready(function(){
+
+    $("#id_patient").change(function(){
+
+        let patient_id = $(this).val();
+
+        $("#id_invoice").html(
+            '<option>Loading...</option>'
+        );
+
+        $.ajax({
+
+            url: "{% url 'get_patient_invoices' %}",
+
+            data: {
+
+                patient: patient_id
+
+            },
+
+            success:function(response){
+
+                $("#id_invoice").empty();
+
+                $("#id_invoice").append(
+
+                    '<option value="">Select Invoice</option>'
+
+                );
+
+                response.forEach(function(item){
+
+                    $("#id_invoice").append(
+
+                        '<option value="'+item.id+'">'+
+
+                        item.invoice_no+
+
+                        " | Due ₹"+
+
+                        item.due+
+
+                        '</option>'
+
+                    );
+
+                });
+
+            }
+
+        });
+
+    });
+
+});
+
+
+
+$("#id_invoice").change(function(){
+
+    let invoice_id=$(this).val();
+
+    if(invoice_id=="")
+        return;
+
+    $.ajax({
+
+        url:"{% url 'invoice_details_ajax' %}",
+
+        data:{
+
+            invoice:invoice_id
+
+        },
+
+        success:function(data){
+
+            $("#invoice_date").val(
+
+                data.invoice_date
+
+            );
+
+            $("#invoice_total").val(
+
+                data.total_amount
+
+            );
+
+            $("#invoice_received").val(
+
+                data.amount_received
+
+            );
+
+            $("#invoice_due").val(
+
+                data.due_amount
+
+            );
+
+            $("#id_amount").attr(
+
+                "max",
+
+                data.due_amount
+
+            );
+
+        }
+
+    });
+
+});
+
+
+
+$("#id_amount").keyup(function(){
+
+    let due=parseFloat(
+
+        $("#invoice_due").val()
+
+    );
+
+    let amount=parseFloat(
+
+        $(this).val()
+
+    );
+
+    if(amount>due){
+
+        alert(
+
+            "Payment cannot exceed Due Amount."
+
+        );
+
+        $(this).val("");
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

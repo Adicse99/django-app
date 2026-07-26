@@ -1,0 +1,1059 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Patient Ledger
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- =============================== -->
+    <!-- PAGE HEADER -->
+    <!-- =============================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <h3 class="fw-bold text-primary">
+
+                <i class="fas fa-book"></i>
+
+                Patient Ledger
+
+            </h3>
+
+            <small class="text-muted">
+
+                Monthly Billing & Payment Ledger
+
+            </small>
+
+        </div>
+
+        <div>
+
+            <a href="{% url 'ledger_pdf' patient.id %}"
+               class="btn btn-danger">
+
+                <i class="fas fa-file-pdf"></i>
+
+                Export PDF
+
+            </a>
+
+            <button
+                    onclick="window.print();"
+                    class="btn btn-primary">
+
+                <i class="fas fa-print"></i>
+
+                Print
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================== -->
+    <!-- PATIENT INFORMATION -->
+    <!-- =============================== -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h5 class="mb-0">
+
+                Patient Information
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <strong>Patient ID</strong>
+
+                    <br>
+
+                    {{ patient.patient_id }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Name</strong>
+
+                    <br>
+
+                    {{ patient.full_name }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Admission No.</strong>
+
+                    <br>
+
+                    {{ patient.admission_no }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Date of Admission</strong>
+
+                    <br>
+
+                    {{ patient.date_of_admission }}
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <strong>Guardian</strong>
+
+                    <br>
+
+                    {{ patient.guardian_name }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Contact</strong>
+
+                    <br>
+
+                    {{ patient.contact_no }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Monthly Donation</strong>
+
+                    <br>
+
+                    ₹ {{ patient.monthly_donation }}
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <strong>Status</strong>
+
+                    <br>
+
+                    <span class="badge bg-success">
+
+                        Active
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================== -->
+    <!-- SUMMARY -->
+    <!-- =============================== -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card bg-primary text-white">
+
+                <div class="card-body">
+
+                    <h6>Total Invoice</h6>
+
+                    <h3>
+
+                        ₹ {{ total_invoice }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-success text-white">
+
+                <div class="card-body">
+
+                    <h6>Total Received</h6>
+
+                    <h3>
+
+                        ₹ {{ total_received }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-danger text-white">
+
+                <div class="card-body">
+
+                    <h6>Total Due</h6>
+
+                    <h3>
+
+                        ₹ {{ total_due }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-warning">
+
+                <div class="card-body">
+
+                    <h6>Total Cycles</h6>
+
+                    <h3>
+
+                        {{ ledger_rows|length }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================== -->
+    <!-- FILTER -->
+    <!-- =============================== -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <label>
+
+                            From
+
+                        </label>
+
+                        <input
+                                type="date"
+                                name="from"
+                                class="form-control">
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label>
+
+                            To
+
+                        </label>
+
+                        <input
+                                type="date"
+                                name="to"
+                                class="form-control">
+
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end">
+
+                        <button
+                                class="btn btn-success">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================== -->
+    <!-- LEDGER TABLE -->
+    <!-- =============================== -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+
+                Ledger Statement
+
+            </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table
+                    class="table table-bordered table-hover">
+
+                <thead class="table-secondary">
+
+                <tr>
+
+                    <th width="12%">
+                        Billing Cycle
+                    </th>
+
+                    <th width="25%">
+                        Bill Details
+                    </th>
+
+                    <th width="10%">
+                        Bill Amount
+                    </th>
+
+                    <th width="25%">
+                        Payment Details
+                    </th>
+
+                    <th width="10%">
+                        Received
+                    </th>
+
+                    <th width="10%">
+                        Pending
+                    </th>
+
+                    <th width="8%">
+                        Status
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+                    {% for cycle in ledger_rows %}
+
+                    <tr class="table-primary">
+
+                        <td>
+
+                            <strong>
+
+                                {{ cycle.start_date|date:"d M Y" }}
+
+                                <br>
+
+                                to
+
+                                <br>
+
+                                {{ cycle.end_date|date:"d M Y" }}
+
+                            </strong>
+
+                        </td>
+
+                        <!-- ============================= -->
+                        <!-- BILL DETAILS -->
+                        <!-- ============================= -->
+
+                        <td>
+
+                            <table class="table table-sm table-borderless mb-0">
+
+                                {% for invoice in cycle.invoices %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ invoice.invoice_no }}
+
+                                        </strong>
+
+                                        <br>
+
+                                        {{ invoice.invoice_date|date:"d-m-Y" }}
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+
+                                        <table class="table table-sm">
+
+                                            <thead>
+
+                                            <tr>
+
+                                                <th>Particular</th>
+
+                                                <th class="text-center">Qty</th>
+
+                                                <th class="text-end">Rate</th>
+
+                                                <th class="text-end">Amount</th>
+
+                                            </tr>
+
+                                            </thead>
+
+                                            <tbody>
+
+                                            <!-- Monthly Donation -->
+
+                                            <tr>
+
+                                                <td>
+
+                                                    Monthly Donation
+
+                                                </td>
+
+                                                <td class="text-center">
+
+                                                    1
+
+                                                </td>
+
+                                                <td class="text-end">
+
+                                                    ₹{{ invoice.monthly_donation }}
+
+                                                </td>
+
+                                                <td class="text-end">
+
+                                                    ₹{{ invoice.monthly_donation }}
+
+                                                </td>
+
+                                            </tr>
+
+                                            <!-- Invoice Particulars -->
+
+                                            {% for p in invoice.particulars.all %}
+
+                                            <tr>
+
+                                                <td>
+
+                                                    {{ p.description }}
+
+                                                </td>
+
+                                                <td class="text-center">
+
+                                                    {{ p.qty }}
+
+                                                </td>
+
+                                                <td class="text-end">
+
+                                                    ₹{{ p.rate }}
+
+                                                </td>
+
+                                                <td class="text-end">
+
+                                                    ₹{{ p.amount }}
+
+                                                </td>
+
+                                            </tr>
+
+                                            {% endfor %}
+
+                                            <!-- Medicine Particulars -->
+
+                                            {% for med in invoice.medicine_particulars.all %}
+
+                                            <tr>
+
+                                                <td>
+
+                                                    {{ med.medicine.name }}
+
+                                                </td>
+
+                                                <td class="text-center">
+
+                                                    {{ med.quantity }}
+
+                                                </td>
+
+                                                <td class="text-end">
+
+                                                    ₹{{ med.rate }}
+
+                                                </td>
+
+                                                <td class="text-end">
+
+                                                    ₹{{ med.amount }}
+
+                                                </td>
+
+                                            </tr>
+
+                                            {% endfor %}
+
+                                            </tbody>
+
+                                        </table>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </table>
+
+                        </td>
+
+                        <!-- ============================= -->
+                        <!-- BILL TOTAL -->
+                        <!-- ============================= -->
+
+                        <td class="text-end">
+
+                            <strong>
+
+                                ₹ {{ cycle.invoice_total }}
+
+                            </strong>
+
+                        </td>
+
+                        <!-- ============================= -->
+                        <!-- PAYMENT DETAILS -->
+                        <!-- ============================= -->
+
+                        <td>
+
+                            {% if cycle.payments %}
+
+                            <table class="table table-sm">
+
+                                <thead>
+
+                                <tr>
+
+                                    <th>Date</th>
+
+                                    <th>Invoice</th>
+
+                                    <th class="text-end">
+
+                                        Amount
+
+                                    </th>
+
+                                </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                {% for payment in cycle.payments %}
+
+                                <tr>
+
+                                    <td>
+
+                                        {{ payment.payment_date|date:"d-m-Y" }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ payment.invoice.invoice_no }}
+
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        ₹{{ payment.amount }}
+
+                                    </td>
+
+                                </tr>
+
+                                {% if payment.remarks %}
+
+                                <tr>
+
+                                    <td colspan="3">
+
+                                        <small class="text-muted">
+
+                                            {{ payment.remarks }}
+
+                                        </small>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endif %}
+
+                                {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                            {% else %}
+
+                            <span class="text-danger">
+
+                                No Payment Received
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <!-- ============================= -->
+                        <!-- PAYMENT TOTAL -->
+                        <!-- ============================= -->
+
+                        <td class="text-end">
+
+                            <strong class="text-success">
+
+                                ₹ {{ cycle.payment_total }}
+
+                            </strong>
+
+                        </td>
+
+                        <!-- ============================= -->
+                        <!-- RUNNING DUE -->
+                        <!-- ============================= -->
+
+                        <td class="text-end">
+
+                            <strong class="text-danger">
+
+                                ₹ {{ cycle.running_due }}
+
+                            </strong>
+
+                        </td>
+
+                        <!-- ============================= -->
+                        <!-- STATUS -->
+                        <!-- ============================= -->
+
+                        <td class="text-center">
+
+                            {% if cycle.running_due == 0 %}
+
+                                <span class="badge bg-success">
+
+                                    Paid
+
+                                </span>
+
+                            {% elif cycle.payment_total > 0 %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Partial
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Due
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center text-muted">
+
+                            No Ledger Available
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+                                    </tbody>
+
+                <tfoot class="table-dark">
+
+                    <tr>
+
+                        <th colspan="2" class="text-end">
+
+                            GRAND TOTAL
+
+                        </th>
+
+                        <th class="text-end">
+
+                            ₹ {{ total_invoice }}
+
+                        </th>
+
+                        <th></th>
+
+                        <th class="text-end text-success">
+
+                            ₹ {{ total_received }}
+
+                        </th>
+
+                        <th class="text-end text-danger">
+
+                            ₹ {{ total_due }}
+
+                        </th>
+
+                        <th></th>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- ============================== -->
+    <!-- SUMMARY -->
+    <!-- ============================== -->
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card border-primary">
+
+                <div class="card-header bg-primary text-white">
+
+                    Invoice Summary
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+
+                            <th>Total Invoice</th>
+
+                            <td class="text-end">
+
+                                ₹ {{ total_invoice }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Cycles</th>
+
+                            <td class="text-end">
+
+                                {{ ledger_rows|length }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-success">
+
+                <div class="card-header bg-success text-white">
+
+                    Payment Summary
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+
+                            <th>Total Received</th>
+
+                            <td class="text-end">
+
+                                ₹ {{ total_received }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Last Payment</th>
+
+                            <td class="text-end">
+
+                                {{ last_payment_date }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-danger">
+
+                <div class="card-header bg-danger text-white">
+
+                    Outstanding
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+
+                            <th>Current Due</th>
+
+                            <td class="text-end text-danger fw-bold">
+
+                                ₹ {{ total_due }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Status</th>
+
+                            <td class="text-end">
+
+                                {% if total_due > 0 %}
+
+                                <span class="badge bg-danger">
+
+                                    Outstanding
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    Cleared
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+.table td{
+
+    vertical-align:top;
+
+}
+
+.table th{
+
+    vertical-align:middle;
+
+}
+
+.card{
+
+    border-radius:12px;
+
+}
+
+@media print{
+
+    .btn,
+
+    .navbar,
+
+    .sidebar,
+
+    footer,
+
+    form{
+
+        display:none !important;
+
+    }
+
+    body{
+
+        background:#ffffff;
+
+    }
+
+    .card{
+
+        border:none;
+
+        box-shadow:none;
+
+    }
+
+    table{
+
+        font-size:11px;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+$(function(){
+
+    $(".table tbody tr").hover(
+
+        function(){
+
+            $(this).addClass("table-warning");
+
+        },
+
+        function(){
+
+            $(this).removeClass("table-warning");
+
+        }
+
+    );
+
+});
+
+</script>
+
+{% endblock %}

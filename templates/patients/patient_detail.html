@@ -16,6 +16,14 @@
                 |
                 Admission No: {{ patient.admission_no }}
             </small>
+            <a href="{% url 'patient_ledger' patient.id %}"
+                    class="btn btn-success">
+
+                        <i class="fas fa-file-pdf"></i>
+
+                        Ledger
+
+                    </a>
         </div>
 
         <div class="card-body">

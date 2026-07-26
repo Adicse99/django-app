@@ -55,7 +55,8 @@ class Invoice(models.Model):
     amount_received = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        default=0
+        default=0,
+        editable=False
     )
 
     due_amount = models.DecimalField(

@@ -54,7 +54,8 @@ urlpatterns = [
     path(
         'invoices/',
         include('invoices.urls')
-    )
+    ),
+    path("payments/", include("payments.urls")),
 ]
 
 if settings.DEBUG:

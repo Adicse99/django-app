@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'medicine',
     'services',
     'invoices',
-    'dashboard'
+    'dashboard',
+    'payments'
 ]
 
 MIDDLEWARE = [
