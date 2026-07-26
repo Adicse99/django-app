@@ -221,7 +221,8 @@ class Invoice(models.Model):
         )
 
     def __str__(self):
-        return self.invoice_no
+        st = f"{self.invoice_no}_{self.patient}_{self.invoice_period}"
+        return st
     
 class InvoiceParticular(models.Model):
 
