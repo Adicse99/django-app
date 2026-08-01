@@ -7,7 +7,10 @@ from django.http import HttpResponse
 # from invoices.models import Invoice
 
 from num2words import num2words
+import os
+from python_dotenv import load_dotenv
 
+load_dotenv()
 
 def generate_invoice_pdf(invoice):
 
@@ -79,7 +82,7 @@ def generate_invoice_pdf(invoice):
     p.drawCentredString(
         width / 2,
         790,
-        "SAMPARKA WELFARE TRUST"
+        os.get_env("COMPANY_NAME")
     )
 
     p.setFont(
@@ -107,7 +110,7 @@ def generate_invoice_pdf(invoice):
     p.drawCentredString(
         width / 2,
         735,
-        "www.samparkawelfare.org"
+        "www.mydempinvoiceapp.org"
     )
     p.drawCentredString(
         width / 2,
@@ -698,7 +701,7 @@ def generate_invoice_pdf(invoice):
     p.drawString(
         110,
         80,
-        "Name - Samparka Welfare Trust"
+        f"Name - {os.get_env("COMPANY_NAME")}"
     )
     p.drawString(
         110,
@@ -745,7 +748,7 @@ def generate_invoice_pdf(invoice):
     p.drawRightString(
         540,
         65,
-        "For Samparka Welfare Trust"
+        f"For {os.get_env("COMPANY_NAME")}"
     )
 
     p.drawRightString(

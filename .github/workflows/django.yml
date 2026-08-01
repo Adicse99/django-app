@@ -23,7 +23,7 @@ jobs:
         username: ${{ secrets.VPS_USER }}
         key: ${{ secrets.SSH_PRIVATE_KEY }}
         script: |
-          cd /home/samparka/app/invoice-management 
+          cd /home/<name>/app/invoice-management 
 
           git fetch origin
           git reset --hard origin/main

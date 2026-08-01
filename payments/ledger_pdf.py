@@ -22,7 +22,9 @@ from reportlab.platypus import (
 from patients.models import patients
 from invoices.models import Invoice
 from payments.models import Payment
-
+import os
+from python_dotenv import load_dotenv
+load_dotenv()
 styles = getSampleStyleSheet()
 
 title_style = styles["Heading1"]
@@ -41,7 +43,7 @@ right_style.alignment = TA_RIGHT
 center_style = styles["BodyText"]
 center_style.alignment = TA_CENTER
 
-COMPANY_NAME = "SAMPARKA WELFARE TRUST"
+COMPANY_NAME = os.get_env("COMPANY_NAME")
 
 COMPANY_ADDRESS = """
 Vill: Daluigacha,
@@ -53,9 +55,9 @@ West Bengal - 700139
 
 PHONE = "+91 XXXXX XXXXX"
 
-EMAIL = "info@samparkawelfare.org"
+EMAIL = os.get_env("COMPANY_EMAIL")
 
-WEBSITE = "www.samparkawelfare.org"
+WEBSITE = os.get_env("COMPANY_URL")
 
 def money(value):
 
