@@ -9,8 +9,11 @@ https://docs.djangoproject.com/en/6.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
-
+import os
 from pathlib import Path
+from python_dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -86,11 +89,11 @@ DATABASES = {
         # 'ENGINE': 'django.db.backends.sqlite3',
         # 'NAME': BASE_DIR / 'db.sqlite3',
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "invoice_management",
-        "USER": "samparka",
-        "PASSWORD": "Samparka99#",
-        "HOST": "localhost",
-        "PORT": "5432",
+        "NAME": os.get_env("DB_NAME"),
+        "USER": os.get_env("DB_USERNAME"),
+        "PASSWORD": os.get_env("DB_PASS"),
+        "HOST": os.get_env("DB_HOST"),
+        "PORT": os.get_env("DB_PORT"),
     }
 }
 
