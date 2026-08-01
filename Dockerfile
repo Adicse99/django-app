@@ -1,12 +1,13 @@
-FROM python
+FROM python:3.12
 
 WORKDIR /app
-RUN freeze > requirements.txt
-COPY ./requirements.txt .
 
+RUN cd /app
+COPY ./requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY . .
+COPY . /app
+RUN python manage.py makemigrations && python manage.py migrate && python manage.py collectstatic --noinput
 
 EXPOSE 8443
 
